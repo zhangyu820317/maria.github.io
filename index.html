@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高考英语提分自查清单</title>
+    <style>
+        /* ── 重置 & 变量 ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a5276;
+            --secondary: #2e86c1;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --bg-light: #eaf2f8;
+            --bg-warm: #fef9e7;
+            --bg-green: #eafaf1;
+            --bg-red: #fdedec;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #d5dbdb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                         "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background: #f0f3f5;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* ── 进度条 ── */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px; width: 0;
+            background: linear-gradient(90deg, var(--secondary), var(--success));
+            z-index: 100000;
+            transition: width 0.1s linear;
+        }
+
+        /* ── 返回顶部 ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white; border: none;
+            font-size: 20px; cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+            z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: scale(1.1); }
+
+        /* ── 主容器 ── */
+        .document {
+            max-width: 820px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .page { padding: 50px 55px; page-break-after: always; }
+
+        /* ── 封面 ── */
+        .cover {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-height: 100vh; text-align: center;
+            background: linear-gradient(135deg, #f8fbff 0%, #eaf2f8 100%);
+            padding: 60px 55px;
+        }
+        .cover-icon { font-size: 64px; margin-bottom: 20px; }
+        .cover-title {
+            font-size: 36px; font-weight: 700;
+            color: var(--primary); letter-spacing: 3px; margin-bottom: 15px;
+        }
+        .cover-divider {
+            width: 120px; height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 2px; margin: 15px auto;
+        }
+        .cover-subtitle { font-size: 18px; color: var(--secondary); margin-bottom: 35px; }
+        .cover-features { list-style: none; margin-bottom: 45px; }
+        .cover-features li { font-size: 14px; color: var(--text-light); margin: 8px 0; letter-spacing: 1px; }
+        .cover-features li::before { content: "✦  "; color: var(--secondary); }
+        .cover-instruction {
+            background: white; border: 1px solid var(--secondary);
+            border-radius: 10px; padding: 25px 30px;
+            text-align: left; max-width: 520px; width: 100%;
+        }
+        .cover-instruction h4 { color: var(--primary); margin-bottom: 12px; font-size: 15px; }
+        .cover-instruction ol { padding-left: 20px; color: var(--text); font-size: 13px; line-height: 2; }
+
+        /* ── 目录 ── */
+        .toc-list { list-style: none; margin-top: 20px; }
+        .toc-list li {
+            padding: 10px 15px; border-bottom: 1px dashed var(--border);
+            display: flex; align-items: center;
+        }
+        .toc-list li:hover { background: var(--bg-light); }
+        .toc-part { font-weight: 700; color: var(--primary); margin-right: 20px; white-space: nowrap; }
+        .toc-title { color: var(--text); }
+
+        /* ── 标题 ── */
+        .section-header { margin-bottom: 25px; }
+        .section-header h1 {
+            font-size: 24px; color: var(--primary);
+            padding-bottom: 12px; border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+        }
+        h2.sub-title {
+            font-size: 18px; color: var(--secondary);
+            margin: 28px 0 15px; padding-left: 12px;
+            border-left: 4px solid var(--secondary);
+        }
+        h3.item-title { font-size: 15px; color: var(--primary); margin: 18px 0 10px; }
+
+        /* ── 分层卡片 ── */
+        .level-cards { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+        .level-card { padding: 18px 22px; border-radius: 10px; border-left: 5px solid; }
+        .level-card.red    { background: var(--bg-red);   border-color: var(--accent); }
+        .level-card.yellow { background: var(--bg-warm);  border-color: var(--warning); }
+        .level-card.blue   { background: var(--bg-light); border-color: var(--secondary); }
+        .level-card.green  { background: var(--bg-green); border-color: var(--success); }
+        .level-card h4 { font-size: 15px; margin-bottom: 8px; }
+        .level-card ul { list-style: none; font-size: 14px; }
+        .level-card ul li::before { content: "• "; color: var(--text-light); }
+
+        /* ── 复选框 / 单选框 ── */
+        .checkbox-group, .radio-group { margin: 10px 0; }
+        .checkbox-item, .radio-item {
+            display: flex; align-items: flex-start;
+            padding: 6px 0 6px 5px; gap: 10px;
+            cursor: pointer; border-radius: 5px;
+        }
+        .checkbox-item:hover, .radio-item:hover { background: var(--bg-light); }
+        .checkbox-item input[type="checkbox"],
+        .radio-item input[type="radio"] {
+            width: 18px; height: 18px; margin-top: 3px;
+            accent-color: var(--secondary); cursor: pointer; flex-shrink: 0;
+        }
+        .checkbox-item label, .radio-item label { cursor: pointer; font-size: 14.5px; line-height: 1.7; }
+
+        /* ── 诊断结果框 ── */
+        .result-box { border-radius: 8px; padding: 18px 22px; margin: 18px 0; font-size: 14px; line-height: 2; }
+        .result-box.blue   { background: var(--bg-light); border: 1px solid var(--secondary); }
+        .result-box.yellow { background: var(--bg-warm);  border: 1px solid var(--warning); }
+        .result-box.green  { background: var(--bg-green); border: 1px solid var(--success); }
+        .result-box.red    { background: var(--bg-red);   border: 1px solid var(--accent); }
+        .result-box .result-title { font-weight: 700; margin-bottom: 5px; color: var(--primary); }
+
+        /* ── 表格 ── */
+        .styled-table {
+            width: 100%; border-collapse: collapse; margin: 20px 0;
+            font-size: 14px; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+        }
+        .styled-table thead th {
+            background: var(--primary); color: white;
+            padding: 12px 15px; text-align: center; font-weight: 500;
+        }
+        .styled-table tbody td {
+            padding: 10px 15px; text-align: center; border-bottom: 1px solid #eee;
+        }
+        .styled-table tbody td:first-child { text-align: left; font-weight: 500; }
+        .styled-table tbody tr:nth-child(even) { background: var(--bg-light); }
+        .styled-table tbody tr:hover { background: #dbeafe; }
+        .styled-table input[type="radio"] { width: 16px; height: 16px; accent-color: var(--secondary); }
+
+        /* ── 填空行 ── */
+        .blank-line { display: flex; align-items: center; padding: 8px 0; gap: 10px; }
+        .blank-line span { color: var(--text-light); font-size: 14px; white-space: nowrap; }
+
+        /* ── 通用表单 ── */
+        .form-input {
+            flex: 1; border: none; border-bottom: 1.5px solid var(--border);
+            padding: 5px 0; font-size: 14px; color: var(--text);
+            background: transparent; outline: none;
+        }
+        .form-input:focus { border-color: var(--secondary); }
+        .form-select {
+            flex: 1; padding: 8px 12px; border: none;
+            border-bottom: 1.5px solid var(--border);
+            font-size: 14px; color: var(--text);
+            background: transparent; outline: none; cursor: pointer;
+        }
+        .form-select:focus { border-color: var(--secondary); }
+        .inline-input {
+            width: 100%; border: none; border-bottom: 1px solid #ccc;
+            padding: 3px; text-align: center; outline: none;
+            font-size: 14px; color: var(--text);
+        }
+        .inline-input:focus { border-color: var(--secondary); }
+        .inline-select {
+            border: 1px solid #ccc; border-radius: 4px;
+            padding: 3px 8px; font-size: 13px; outline: none; color: var(--text);
+        }
+        .inline-select:focus { border-color: var(--secondary); }
+
+        /* ── 信息卡片 / 提示 ── */
+        .info-card {
+            background: linear-gradient(135deg, #f8fbff, #eaf2f8);
+            border-radius: 12px; padding: 30px; border: 1px solid #d5e8f5;
+        }
+        .tip-bar {
+            margin-top: 20px; padding: 15px 20px;
+            border-radius: 8px; font-size: 13px; line-height: 1.8;
+        }
+        .tip-bar.green  { background: var(--bg-green); border: 1px solid var(--success); color: var(--success); }
+
+        /* ── 写入区 ── */
+        .write-area {
+            margin: 15px 0; padding: 15px 20px;
+            background: #fafafa; border-radius: 8px; border: 1px dashed var(--border);
+        }
+        .write-area p { font-weight: 600; color: var(--primary); margin-bottom: 10px; font-size: 14.5px; }
+
+        /* ── 提分方案卡片 ── */
+        .plan-card { border-radius: 12px; padding: 25px 28px; margin: 20px 0; border: 1px solid var(--border); }
+        .plan-card.red    { border-left: 5px solid var(--accent);    background: linear-gradient(135deg, #fff 70%, var(--bg-red)); }
+        .plan-card.yellow { border-left: 5px solid var(--warning);   background: linear-gradient(135deg, #fff 70%, var(--bg-warm)); }
+        .plan-card.blue   { border-left: 5px solid var(--secondary); background: linear-gradient(135deg, #fff 70%, var(--bg-light)); }
+        .plan-card.green  { border-left: 5px solid var(--success);   background: linear-gradient(135deg, #fff 70%, var(--bg-green)); }
+        .plan-card h3 { font-size: 17px; color: var(--primary); margin-bottom: 5px; }
+        .plan-goal { font-size: 14px; color: var(--secondary); font-weight: 600; margin-bottom: 15px; }
+        .plan-month { margin-bottom: 12px; }
+        .plan-month h4 { font-size: 14px; color: var(--primary); margin-bottom: 3px; }
+        .plan-month p { font-size: 13.5px; padding-left: 15px; }
+        .plan-daily {
+            font-size: 13.5px; margin: 12px 0; padding: 10px 15px;
+            background: rgba(255,255,255,0.7); border-radius: 6px;
+        }
+        .plan-warning { font-size: 13px; color: var(--accent); font-weight: 500; margin-top: 10px; }
+
+        /* ── 误区卡片 ── */
+        .myth-card { padding: 18px 22px; margin: 15px 0; border-radius: 8px; background: #fafafa; border: 1px solid #eee; }
+        .myth-card h4 { color: var(--accent); font-size: 15px; margin-bottom: 8px; }
+        .myth-card .myth-problem { color: var(--text-light); font-size: 14px; margin-bottom: 5px; }
+        .myth-card .myth-solution { font-size: 14px; line-height: 1.8; }
+        .myth-card .myth-solution strong { color: var(--success); }
+
+        /* ── 作文档次 ── */
+        .score-band { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+        .band-item { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 6px; font-size: 14px; }
+        .band-item.band-5   { background: var(--bg-green); }
+        .band-item.band-4   { background: var(--bg-light); }
+        .band-item.band-3   { background: var(--bg-warm); }
+        .band-item.band-low { background: var(--bg-red); }
+        .band-score { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+        /* ── 尾页 ── */
+        .ending {
+            text-align: center; padding: 60px 55px;
+            background: linear-gradient(135deg, #f8fbff 0%, #eaf2f8 100%);
+        }
+        .ending h2 { font-size: 28px; color: var(--primary); margin-bottom: 8px; }
+        .ending .ending-subtitle { font-size: 16px; color: var(--secondary); margin-bottom: 25px; }
+        .ending-tip {
+            max-width: 460px; margin: 0 auto; text-align: left;
+            background: white; border-radius: 10px; padding: 25px 28px;
+            border: 1px solid #d5e8f5; font-size: 14px; line-height: 2;
+        }
+        .ending-tip h4 { color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+
+        /* ── 提交区 ── */
+        .submit-section { padding: 40px 20px; background: white; max-width: 820px; margin: 0 auto; }
+        .submit-section h2 { text-align: center; color: var(--primary); font-size: 22px; margin-bottom: 10px; }
+        .submit-info {
+            max-width: 500px; margin: 0 auto 25px;
+            background: #f8fbff; border-radius: 12px;
+            padding: 25px 30px; border: 1px solid #d5e8f5;
+        }
+        .submit-info h3 { color: var(--primary); font-size: 15px; margin-bottom: 15px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 15px; max-width: 600px; margin: 0 auto; justify-content: center; }
+
+        /* ── 资料区 ── */
+        .materials-section {
+            padding: 50px 20px; background: #f8fbff;
+            max-width: 820px; margin: 0 auto;
+            border-top: 1px solid var(--border);
+        }
+        .materials-section .inner { max-width: 520px; margin: 0 auto; }
+        .materials-section h2 { text-align: center; color: var(--primary); font-size: 20px; margin-bottom: 25px; }
+        .materials-group { margin-bottom: 25px; }
+        .materials-group h3 { font-size: 16px; color: var(--primary); margin-bottom: 10px; }
+        .materials-group ul { list-style: none; font-size: 14px; }
+        .materials-group ul li { padding: 4px 0; }
+        .materials-divider { width: 200px; height: 1px; background: var(--secondary); margin: 30px auto; }
+        .materials-footer { text-align: center; font-size: 13px; color: var(--text-light); line-height: 2.2; }
+
+        /* ── 按钮 ── */
+        .btn {
+            padding: 15px 40px; font-size: 16px; color: white;
+            border: none; border-radius: 8px; cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s; letter-spacing: 1px;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none !important; }
+        .btn-green  { background: linear-gradient(135deg, #27ae60, #1a8a4a); box-shadow: 0 3px 10px rgba(39,174,96,0.3); }
+        .btn-blue   { background: linear-gradient(135deg, #2e86c1, #1a5276); box-shadow: 0 3px 10px rgba(46,134,193,0.3); }
+        .btn-done   { background: #95a5a6 !important; box-shadow: none !important; }
+
+        /* ── 弹窗 ── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 100001;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box {
+            background: white; border-radius: 16px;
+            padding: 35px 30px; max-width: 420px; width: 90%;
+            text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transform: translateY(20px); transition: transform 0.3s;
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .modal-box h3 { font-size: 20px; color: var(--primary); margin-bottom: 8px; }
+        .modal-box p  { font-size: 14px; color: var(--text-light); line-height: 1.8; }
+        .wechat-id {
+            display: inline-block; padding: 8px 24px; margin: 10px 0;
+            background: var(--bg-light); border: 2px dashed var(--secondary);
+            border-radius: 8px; font-size: 18px; font-weight: 700;
+            color: var(--primary); letter-spacing: 1px; user-select: all;
+        }
+        .close-btn {
+            display: inline-block; margin-top: 18px; padding: 10px 30px;
+            background: var(--secondary); color: white; border: none;
+            border-radius: 8px; font-size: 15px; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .close-btn:hover { background: var(--primary); }
+
+        /* ── 打印 ── */
+        @media print {
+            body { background: white; }
+            .document { box-shadow: none; }
+            .page { page-break-after: always; padding: 30px 40px; }
+            .cover { min-height: 100vh; }
+            .progress-bar, .back-to-top, .submit-section,
+            .materials-section, .modal-overlay { display: none !important; }
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 768px) {
+            .page, .cover, .ending { padding: 30px 20px; }
+            .cover-title { font-size: 26px; }
+            .section-header h1 { font-size: 20px; }
+            .back-to-top { bottom: 20px; right: 20px; }
+            .submit-section, .materials-section { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<button class="back-to-top" id="backToTop" title="返回顶部">↑</button>
+
+<div class="document">
+
+    <!-- ==================== 封面 ==================== -->
+    <div class="cover">
+        <div class="cover-icon">📋</div>
+        <h1 class="cover-title">高考英语提分自查清单</h1>
+        <div class="cover-divider"></div>
+        <p class="cover-subtitle">—— 10分钟找到你的失分真相 ——</p>
+        <ul class="cover-features">
+            <li>一线高中英语教师 × AI辅助分析</li>
+            <li>基于1000+学生辅导经验总结</li>
+            <li>覆盖全部题型的诊断与解决方案</li>
+        </ul>
+        <div class="cover-instruction">
+            <h4>📖 使用说明</h4>
+            <ol>
+                <li>请准备一支笔，边读边勾选符合你情况的选项</li>
+                <li>全部完成后，根据结果查看对应的提分方案</li>
+                <li>整个过程大约需要 10-15 分钟</li>
+                <li>请尽量诚实作答，自欺欺人没有意义</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ==================== 目录 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>目 录</h1></div>
+        <ul class="toc-list">
+            <li><span class="toc-part">第一部分</span><span class="toc-title">你的英语处于哪个阶段？</span></li>
+            <li><span class="toc-part">第二部分</span><span class="toc-title">听力自查</span></li>
+            <li><span class="toc-part">第三部分</span><span class="toc-title">阅读理解自查</span></li>
+            <li><span class="toc-part">第四部分</span><span class="toc-title">完形填空与写作自查</span></li>
+            <li><span class="toc-part">第五部分</span><span class="toc-title">词汇与语法自查</span></li>
+            <li><span class="toc-part">第六部分</span><span class="toc-title">学习习惯自查</span></li>
+            <li><span class="toc-part">第七部分</span><span class="toc-title">你的提分诊断报告</span></li>
+            <li><span class="toc-part">第八部分</span><span class="toc-title">不同分数段提分方案</span></li>
+            <li><span class="toc-part">第九部分</span><span class="toc-title">常见误区警示</span></li>
+            <li><span class="toc-part">第十部分</span><span class="toc-title">下一步行动计划</span></li>
+        </ul>
+    </div>
+
+    <!-- ==================== 基本信息 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>开始之前，先认识一下你</h1></div>
+        <p style="color:var(--text-light);margin-bottom:20px;">
+            填写以下信息，方便老师给你更有针对性的诊断建议。
+            <br>你的信息仅用于学情分析，不会泄露给任何第三方。
+        </p>
+        <div class="info-card">
+            <div class="blank-line" style="margin-bottom:15px;">
+                <span style="min-width:100px;">你的称呼：</span>
+                <input type="text" class="form-input" data-sync="name" id="user_name" placeholder="如：小明 / 明明妈妈">
+            </div>
+            <div class="blank-line" style="margin-bottom:15px;">
+                <span style="min-width:100px;">微信号：</span>
+                <input type="text" class="form-input" data-sync="wechat" id="user_wechat" placeholder="方便老师联系你，给你发诊断建议">
+            </div>
+            <div class="blank-line" style="margin-bottom:15px;">
+                <span style="min-width:100px;">手机号：</span>
+                <input type="text" class="form-input" data-sync="phone" id="user_phone" placeholder="选填，不方便留微信可以留手机号">
+            </div>
+            <div class="blank-line" style="margin-bottom:15px;">
+                <span style="min-width:100px;">目前年级：</span>
+                <select id="user_grade" class="form-select">
+                    <option value="">请选择年级</option>
+                    <option value="高一">高一</option>
+                    <option value="高二">高二</option>
+                    <option value="高三">高三</option>
+                    <option value="复读">复读</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            <div class="blank-line" style="margin-bottom:15px;">
+                <span style="min-width:100px;">最近考试成绩：</span>
+                <input type="text" class="form-input" data-sync="score" id="user_score" placeholder="如：85">
+                <span>分</span>
+            </div>
+            <div class="blank-line" style="margin-bottom:5px;">
+                <span style="min-width:100px;">目标分数：</span>
+                <input type="text" class="form-input" data-sync="target" id="user_target" placeholder="如：120">
+                <span>分</span>
+            </div>
+        </div>
+        <div class="tip-bar green">
+            💡 <strong>温馨提示：</strong>
+            <br>• 称呼和微信号（或手机号）至少填一个，方便老师联系你
+            <br>• 填写越详细，老师给你的诊断建议越有针对性
+            <br>• 接下来请认真完成每个部分的自查，大约需要10-15分钟
+        </div>
+    </div>
+
+    <!-- ==================== 第一部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第一部分：你的英语处于哪个阶段？</h1></div>
+        <p>请根据你最近几次考试的平均成绩，对号入座：</p>
+        <div class="level-cards">
+            <div class="level-card red">
+                <h4>🔴 60分以下：地基崩塌型</h4>
+                <ul><li>词汇量严重不足（低于1500）</li><li>语法基础薄弱，读不懂句子</li><li>优先级：词汇 &gt; 语法 &gt; 刷题</li></ul>
+            </div>
+            <div class="level-card yellow">
+                <h4>🟡 60-90分：瓶颈挣扎型</h4>
+                <ul><li>词汇量不够（1500-2500）</li><li>能读懂大意，但细节题容易错</li><li>优先级：词汇 + 阅读技巧 + 完形专项</li></ul>
+            </div>
+            <div class="level-card blue">
+                <h4>🔵 90-110分：方法缺失型</h4>
+                <ul><li>词汇量尚可，但做题不稳定</li><li>知道知识点，但不会灵活运用</li><li>优先级：解题方法 + 限时训练 + 作文提升</li></ul>
+            </div>
+            <div class="level-card green">
+                <h4>🟢 110-130分：细节突破型</h4>
+                <ul><li>基础扎实，目标冲刺高分</li><li>失分点集中在个别题型</li><li>优先级：弱项专攻 + 作文升档 + 考场策略</li></ul>
+            </div>
+        </div>
+        <div class="write-area">
+            <p>✍ 填写你的情况：</p>
+            <div class="blank-line">
+                <span>我目前处于</span>
+                <input type="text" class="form-input" data-sync="level" id="user_level" placeholder="如：瓶颈挣扎型">
+                <span>阶段</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 第二部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第二部分：听力自查</h1></div>
+        <p>请回忆你最近的听力考试，勾选符合你情况的选项：</p>
+        <h3 class="item-title">基础问题：</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="t1"><label for="t1">很多单词听不出来，和看到的对不上号</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="t2"><label for="t2">语速稍快就完全跟不上</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="t3"><label for="t3">数字、时间、地点等关键信息抓不住</label></div>
+        </div>
+        <h3 class="item-title">技巧问题：</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="t4"><label for="t4">不会提前看题目和选项</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="t5"><label for="t5">听的时候注意力不集中，容易走神</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="t6"><label for="t6">听到干扰信息就改答案，经常改错</label></div>
+        </div>
+        <h3 class="item-title">心态问题：</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="t7"><label for="t7">前面有一题没听到，后面全乱了</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="t8"><label for="t8">对听力有恐惧心理，一到听力就紧张</label></div>
+        </div>
+        <div class="result-box yellow">
+            <div class="result-title">📊 诊断结果：</div>
+            <div>► 基础问题为主 → 先练单词发音 + 跟读训练</div>
+            <div>► 技巧问题为主 → 学会预判 + 抓关键词</div>
+            <div>► 心态问题为主 → 多练习建立信心 + 学会放弃策略</div>
+        </div>
+    </div>
+
+    <!-- ==================== 第三部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第三部分：阅读理解自查</h1></div>
+        <p>请回忆你最近做错的阅读题，勾选符合的情况：</p>
+        <h3 class="item-title">词汇问题：</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="r1"><label for="r1">文章里超过10个单词不认识</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="r2"><label for="r2">认识单词但连起来读不懂</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="r3"><label for="r3">关键词理解有偏差</label></div>
+        </div>
+        <h3 class="item-title">理解问题：</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="r4"><label for="r4">能读懂大意，但细节题经常错</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="r5"><label for="r5">长难句读不下去，直接跳过</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="r6"><label for="r6">文章读完记不住内容</label></div>
+        </div>
+        <h3 class="item-title">技巧问题：</h3>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="r7"><label for="r7">做题没有固定方法，全凭感觉</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="r8"><label for="r8">经常在两个选项中纠结选错</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="r9"><label for="r9">时间不够，后面的题匆忙做完</label></div>
+        </div>
+        <div class="result-box blue">
+            <div class="result-title">📊 诊断结果：</div>
+            <div>► 勾选3个以上词汇问题 → 先补词汇，这是地基</div>
+            <div>► 勾选3个以上理解问题 → 需要专练长难句分析</div>
+            <div>► 勾选3个以上技巧问题 → 需要系统学习解题方法</div>
+        </div>
+    </div>
+
+    <!-- ==================== 第四部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第四部分：完形填空与写作自查</h1></div>
+        <h2 class="sub-title">完形填空自查</h2>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="c1"><label for="c1">词汇量不够，很多选项不认识</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c2"><label for="c2">语法不扎实，固定搭配记不住</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c3"><label for="c3">能看懂文章，但选项分不清区别</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c4"><label for="c4">不会利用上下文线索</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="c5"><label for="c5">做题速度太慢</label></div>
+        </div>
+        <div class="result-box yellow">
+            <div class="result-title">📊 诊断结果：</div>
+            <div>► 如果主要是前两项 → 基础问题，先补词汇和语法</div>
+            <div>► 如果是后三项 → 技巧问题，需要完形专项训练</div>
+        </div>
+        <h2 class="sub-title">写作自查</h2>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="w1"><label for="w1">看到题目不知道写什么</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="w2"><label for="w2">知道写什么但不会表达</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="w3"><label for="w3">语法错误多，句子不通顺</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="w4"><label for="w4">内容平淡，没有亮点句</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="w5"><label for="w5">书写潦草，卷面不整洁</label></div>
+        </div>
+        <h3 class="item-title">你的作文目前在哪个档次？</h3>
+        <div class="score-band">
+            <div class="band-item band-5"><span class="band-score">第五档（21-25分）</span><span>内容完整 + 语言准确 + 有亮点表达</span></div>
+            <div class="band-item band-4"><span class="band-score">第四档（16-20分）</span><span>内容完整 + 语言基本准确</span></div>
+            <div class="band-item band-3"><span class="band-score">第三档（11-15分）</span><span>内容基本完整 + 有明显语法错误</span></div>
+            <div class="band-item band-low"><span class="band-score">第三档以下</span><span>内容不完整或语言错误过多</span></div>
+        </div>
+        <div class="write-area">
+            <p>✍ 我的写作主要问题是：</p>
+            <div class="checkbox-group">
+                <div class="checkbox-item"><input type="checkbox" id="wp1"><label for="wp1">内容问题</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="wp2"><label for="wp2">语言问题</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="wp3"><label for="wp3">卷面问题</label></div>
+                <div class="checkbox-item"><input type="checkbox" id="wp4"><label for="wp4">时间问题</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 第五部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第五部分：词汇与语法自查</h1></div>
+        <h2 class="sub-title">词汇自查</h2>
+        <p>请诚实回答以下问题：</p>
+
+        <h3 class="item-title">1. 你目前背过多少高考词汇？</h3>
+        <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="vocab_count" id="v1a" value="不到1000个"><label for="v1a">不到1000个</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_count" id="v1b" value="1000-2000个"><label for="v1b">1000-2000个</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_count" id="v1c" value="2000-3000个"><label for="v1c">2000-3000个</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_count" id="v1d" value="3000个以上"><label for="v1d">3000个以上</label></div>
+        </div>
+
+        <h3 class="item-title">2. 你背过的单词能记住多少？</h3>
+        <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="vocab_retain" id="v2a" value="不到30%"><label for="v2a">不到30%</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_retain" id="v2b" value="30%-50%"><label for="v2b">30%-50%</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_retain" id="v2c" value="50%-70%"><label for="v2c">50%-70%</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_retain" id="v2d" value="70%以上"><label for="v2d">70%以上</label></div>
+        </div>
+
+        <h3 class="item-title">3. 你的背单词方法是：</h3>
+        <div class="radio-group">
+            <div class="radio-item"><input type="radio" name="vocab_method" id="v3a" value="死记硬背"><label for="v3a">死记硬背，反复抄写</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_method" id="v3b" value="APP背诵"><label for="v3b">用APP背（墨墨/百词斩等）</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_method" id="v3c" value="语境记忆"><label for="v3c">结合阅读记忆，在语境中学</label></div>
+            <div class="radio-item"><input type="radio" name="vocab_method" id="v3d" value="无固定方法"><label for="v3d">没有固定方法，想起来就背</label></div>
+        </div>
+
+        <div class="result-box blue">
+            <div class="result-title">📊 词汇诊断：</div>
+            <div>► 词汇量不到2000 → 你的首要任务是突破核心词汇</div>
+            <div>► 记住率不到50% → 你的记忆方法需要升级</div>
+            <div>► 没有固定方法 → 建议结合词根词缀 + 语境记忆</div>
+        </div>
+
+        <h2 class="sub-title">语法自查</h2>
+        <p>以下语法知识你掌握得如何？请选择对应的程度：</p>
+        <table class="styled-table" id="grammarTable">
+            <thead><tr><th>语法项目</th><th>完全掌握</th><th>基本掌握</th><th>不太会</th><th>完全不会</th></tr></thead>
+            <tbody>
+                <tr><td>时态语态</td><td><input type="radio" name="g_tense"></td><td><input type="radio" name="g_tense"></td><td><input type="radio" name="g_tense"></td><td><input type="radio" name="g_tense"></td></tr>
+                <tr><td>定语从句</td><td><input type="radio" name="g_attrib"></td><td><input type="radio" name="g_attrib"></td><td><input type="radio" name="g_attrib"></td><td><input type="radio" name="g_attrib"></td></tr>
+                <tr><td>名词性从句</td><td><input type="radio" name="g_noun"></td><td><input type="radio" name="g_noun"></td><td><input type="radio" name="g_noun"></td><td><input type="radio" name="g_noun"></td></tr>
+                <tr><td>状语从句</td><td><input type="radio" name="g_adverb"></td><td><input type="radio" name="g_adverb"></td><td><input type="radio" name="g_adverb"></td><td><input type="radio" name="g_adverb"></td></tr>
+                <tr><td>非谓语动词</td><td><input type="radio" name="g_nonfinite"></td><td><input type="radio" name="g_nonfinite"></td><td><input type="radio" name="g_nonfinite"></td><td><input type="radio" name="g_nonfinite"></td></tr>
+                <tr><td>虚拟语气</td><td><input type="radio" name="g_subjunctive"></td><td><input type="radio" name="g_subjunctive"></td><td><input type="radio" name="g_subjunctive"></td><td><input type="radio" name="g_subjunctive"></td></tr>
+                <tr><td>主谓一致</td><td><input type="radio" name="g_agreement"></td><td><input type="radio" name="g_agreement"></td><td><input type="radio" name="g_agreement"></td><td><input type="radio" name="g_agreement"></td></tr>
+                <tr><td>特殊句式（倒装/强调/省略）</td><td><input type="radio" name="g_special"></td><td><input type="radio" name="g_special"></td><td><input type="radio" name="g_special"></td><td><input type="radio" name="g_special"></td></tr>
+            </tbody>
+        </table>
+        <div class="result-box yellow">
+            <div class="result-title">📊 语法诊断：</div>
+            <div>► 勾选"不太会"或"完全不会"超过4项 → 需要系统补语法</div>
+            <div>► 时态语态/非谓语不会 → 这是语法填空的核心考点，必须优先攻克</div>
+            <div>► 从句类都不太会 → 这直接影响长难句理解和写作水平</div>
+        </div>
+    </div>
+    <!-- ==================== 第六部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第六部分：学习习惯自查</h1></div>
+        <p>请在符合你情况的选项后打勾，这比任何题型诊断都重要。</p>
+
+        <h2 class="sub-title">✅ 好习惯（希望你都能勾上）</h2>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="g1"><label for="g1">每天有固定的英语学习时间（至少60分钟）</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="g2"><label for="g2">有整理错题的习惯</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="g3"><label for="g3">背单词能坚持下来，不是三天热度</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="g4"><label for="g4">做完阅读会分析错误原因</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="g5"><label for="g5">定期进行限时训练</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="g6"><label for="g6">会主动寻求老师帮助</label></div>
+        </div>
+        <div class="result-box green">
+            <div class="result-title">好习惯计分：</div>
+            <div>勾选 6 个 → 🌟 学霸级，保持下去！</div>
+            <div>勾选 4-5 个 → 👍 不错，继续优化</div>
+            <div>勾选 2-3 个 → ⚠️ 及格线，有提升空间</div>
+            <div>勾选 0-1 个 → 🚨 学习习惯是你最大的问题</div>
+        </div>
+
+        <h2 class="sub-title">❌ 坏习惯（希望你一个都没有）</h2>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="b1"><label for="b1">只刷题不总结，做完对答案就完了</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="b2"><label for="b2">单词背了就忘，反复背同样的词</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="b3"><label for="b3">做题对答案就完事，不分析为什么错</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="b4"><label for="b4">遇到不会的题就放弃，不愿意钻研</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="b5"><label for="b5">三天打鱼两天晒网，学习不连贯</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="b6"><label for="b6">考前临时抱佛脚，平时不管不顾</label></div>
+        </div>
+        <div class="result-box red">
+            <div class="result-title">坏习惯警示：</div>
+            <div>勾选 0 个 → 🎉 太棒了！</div>
+            <div>勾选 1-2 个 → ⚠️ 需要有意识地改正</div>
+            <div>勾选 3-4 个 → 🚨 习惯问题严重影响你的成绩</div>
+            <div>勾选 5-6 个 → 💥 方法和习惯是第一优先级，比刷题重要一百倍</div>
+        </div>
+
+        <div class="write-area" style="margin-top:25px;">
+            <p>✍ 我需要改进的习惯（写下来才有约束力）：</p>
+            <div class="blank-line"><span>1.</span><input type="text" class="form-input" placeholder="写下你最想改掉的坏习惯"></div>
+            <div class="blank-line"><span>2.</span><input type="text" class="form-input" placeholder="写下你最想养成的好习惯"></div>
+            <div class="blank-line"><span>3.</span><input type="text" class="form-input" placeholder="你打算从哪一天开始？"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 第七部分（自动同步） ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第七部分：你的提分诊断报告</h1></div>
+        <p>以下信息已根据你前面的填写自动生成，你也可以在这里修改补充。</p>
+
+        <h2 class="sub-title">我的基本情况</h2>
+        <div class="write-area">
+            <div class="blank-line">
+                <span>当前分数层级：</span>
+                <input type="text" class="form-input" data-sync="level" id="part7_level" placeholder="自动同步自第一部分">
+            </div>
+            <div class="blank-line">
+                <span>最近一次考试成绩：</span>
+                <input type="text" class="form-input" data-sync="score" id="part7_score" placeholder="自动同步自基本信息">
+                <span>分</span>
+            </div>
+            <div class="blank-line">
+                <span>目标分数：</span>
+                <input type="text" class="form-input" data-sync="target" id="part7_target" placeholder="自动同步自基本信息">
+                <span>分</span>
+            </div>
+            <div class="blank-line">
+                <span>距离高考还有：</span>
+                <input type="text" class="form-input" id="user_days" placeholder="请填写天数">
+                <span>天</span>
+            </div>
+        </div>
+
+        <h2 class="sub-title">我的主要问题（按严重程度排序）</h2>
+        <div class="write-area">
+            <p>回顾前面所有自查结果，写下你最严重的3个问题：</p>
+            <div class="blank-line"><span>问题1（最严重）：</span><input type="text" class="form-input" placeholder="如：词汇量不足，核心词汇没有掌握"></div>
+            <div class="blank-line"><span>问题2：</span><input type="text" class="form-input" placeholder="如：阅读理解没有解题方法"></div>
+            <div class="blank-line"><span>问题3：</span><input type="text" class="form-input" placeholder="如：作文不会写高级句型"></div>
+        </div>
+
+        <h2 class="sub-title">各题型问题汇总</h2>
+        <table class="styled-table" id="diagnosisTable">
+            <thead><tr><th>题型</th><th>主要问题</th><th>严重程度</th></tr></thead>
+            <tbody>
+                <tr><td>听力</td><td><input type="text" class="inline-input" placeholder="填写主要问题"></td><td><select class="inline-select"><option value="">请选择</option><option value="1">1分-很轻</option><option value="2">2分-较轻</option><option value="3">3分-一般</option><option value="4">4分-严重</option><option value="5">5分-非常严重</option></select></td></tr>
+                <tr><td>阅读理解</td><td><input type="text" class="inline-input" placeholder="填写主要问题"></td><td><select class="inline-select"><option value="">请选择</option><option value="1">1分-很轻</option><option value="2">2分-较轻</option><option value="3">3分-一般</option><option value="4">4分-严重</option><option value="5">5分-非常严重</option></select></td></tr>
+                <tr><td>完形填空</td><td><input type="text" class="inline-input" placeholder="填写主要问题"></td><td><select class="inline-select"><option value="">请选择</option><option value="1">1分-很轻</option><option value="2">2分-较轻</option><option value="3">3分-一般</option><option value="4">4分-严重</option><option value="5">5分-非常严重</option></select></td></tr>
+                <tr><td>语法填空</td><td><input type="text" class="inline-input" placeholder="填写主要问题"></td><td><select class="inline-select"><option value="">请选择</option><option value="1">1分-很轻</option><option value="2">2分-较轻</option><option value="3">3分-一般</option><option value="4">4分-严重</option><option value="5">5分-非常严重</option></select></td></tr>
+                <tr><td>短文改错</td><td><input type="text" class="inline-input" placeholder="填写主要问题"></td><td><select class="inline-select"><option value="">请选择</option><option value="1">1分-很轻</option><option value="2">2分-较轻</option><option value="3">3分-一般</option><option value="4">4分-严重</option><option value="5">5分-非常严重</option></select></td></tr>
+                <tr><td>写作</td><td><input type="text" class="inline-input" placeholder="填写主要问题"></td><td><select class="inline-select"><option value="">请选择</option><option value="1">1分-很轻</option><option value="2">2分-较轻</option><option value="3">3分-一般</option><option value="4">4分-严重</option><option value="5">5分-非常严重</option></select></td></tr>
+            </tbody>
+        </table>
+
+        <div class="result-box green">
+            <div class="result-title">💡 诊断完成后的下一步：</div>
+            <div>1. 找到严重程度最高的2个题型 → 这是你的优先突破口</div>
+            <div>2. 翻到第八部分 → 找到你对应分数段的提分方案</div>
+            <div>3. 翻到第十部分 → 制定具体的行动计划</div>
+            <div>4. 如果需要个性化指导 → 文末有获取帮助的方式</div>
+        </div>
+    </div>
+
+    <!-- ==================== 第八部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第八部分：不同分数段提分方案</h1></div>
+        <p>请根据你在第七部分的诊断结果，找到对应分数段的方案。</p>
+
+        <div class="plan-card red">
+            <h3>🔴 方案A：60分以下 → 冲刺90分</h3>
+            <div class="plan-goal">阶段目标：3个月提升30分</div>
+            <div class="plan-month"><h4>📅 第一个月：词汇突破</h4><p>每天背诵50个核心词汇，使用词根词缀记忆法。按话题分类背，配合简单阅读巩固记忆。这个月的唯一目标就是把核心1000词拿下。</p></div>
+            <div class="plan-month"><h4>📅 第二个月：语法补漏 + 阅读入门</h4><p>系统学习高考核心语法（时态、从句、非谓语），每天精读1篇简单阅读理解，不限时，重在逐句理解。</p></div>
+            <div class="plan-month"><h4>📅 第三个月：阅读 + 完形专项</h4><p>开始限时训练，每篇阅读控制在9分钟内。完形填空每天1篇，重点积累固定搭配和高频动词短语。</p></div>
+            <div class="plan-daily"><strong>⏰ 每日安排：</strong>背单词30分钟 + 语法学习20分钟 + 阅读/完形30分钟 = 共80分钟</div>
+            <div class="plan-warning">⚠️ 这个阶段千万不要大量刷题，基础没打好，刷了也是白刷。</div>
+        </div>
+
+        <div class="plan-card yellow">
+            <h3>🟡 方案B：60-90分 → 冲刺110分</h3>
+            <div class="plan-goal">阶段目标：3个月提升20-30分</div>
+            <div class="plan-month"><h4>📅 第一个月：词汇扩充 + 阅读技巧</h4><p>每天背诵40个词汇。重点学习阅读理解四种题型的解题方法，每天做2篇限时训练。</p></div>
+            <div class="plan-month"><h4>📅 第二个月：完形专项 + 语法强化</h4><p>完形填空每天1篇精练。语法填空专项突破，重点攻克时态语态和非谓语动词。</p></div>
+            <div class="plan-month"><h4>📅 第三个月：写作提升 + 综合训练</h4><p>每周写2篇作文，背诵10个高分句型。每周做1套完整试卷，严格计时。</p></div>
+            <div class="plan-daily"><strong>⏰ 每日安排：</strong>背单词25分钟 + 阅读训练30分钟 + 完形/语法25分钟 + 作文30分钟 = 共80-110分钟</div>
+            <div class="plan-warning">⚠️ 这个阶段最重要的是建立错题本。每道错题都要分析原因。</div>
+        </div>
+
+        <div class="plan-card blue">
+            <h3>🔵 方案C：90-110分 → 冲刺130分</h3>
+            <div class="plan-goal">阶段目标：3个月提升15-20分</div>
+            <div class="plan-month"><h4>📅 第一个月：方法升级 + 限时训练</h4><p>精研阅读理解解题技巧。每天2篇阅读严格限时（每篇7-8分钟），做完后逐题分析。</p></div>
+            <div class="plan-month"><h4>📅 第二个月：弱项专攻 + 作文升档</h4><p>针对最弱题型进行专项突破。作文目标进入第五档（21-25分），每周精写2篇并寻求批改。</p></div>
+            <div class="plan-month"><h4>📅 第三个月：综合冲刺 + 考场策略</h4><p>每周做2套完整试卷，优化做题顺序和时间分配策略。</p></div>
+            <div class="plan-daily"><strong>⏰ 每日安排：</strong>词汇维护15分钟 + 阅读精练35分钟 + 弱项专攻25分钟 = 共75-100分钟</div>
+            <div class="plan-warning">⚠️ 作文是从110到130最重要的提分点，必须重视。</div>
+        </div>
+
+        <div class="plan-card green">
+            <h3>🟢 方案D：110-130分 → 冲刺140+</h3>
+            <div class="plan-goal">阶段目标：3个月稳定提升5-10分</div>
+            <div class="plan-month"><h4>🎯 核心任务一：精准定位失分点</h4><p>收集最近10次试卷，逐题分析所有错题，找出规律，逐一击破。</p></div>
+            <div class="plan-month"><h4>🎯 核心任务二：作文冲刺满分档</h4><p>每周精写2篇作文，寻求高水平老师批改。积累地道表达和高级句式。</p></div>
+            <div class="plan-month"><h4>🎯 核心任务三：考场策略优化</h4><p>练习稳定心态，优化时间分配，做到遇到难题果断跳过。</p></div>
+            <div class="plan-daily"><strong>⏰ 核心原则：</strong>保持题感比大量刷题更重要——每周2套限时套卷 + 弱项精准训练即可</div>
+            <div class="plan-warning">⚠️ 不要轻易改变已经有效的学习方法。这个阶段心态稳定比什么都重要。</div>
+        </div>
+    </div>
+
+    <!-- ==================== 第九部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第九部分：常见误区警示</h1></div>
+        <p>在提分路上，请务必避免以下误区。</p>
+
+        <div class="myth-card">
+            <h4>❌ 误区1：疯狂背单词书</h4>
+            <p class="myth-problem">表现：买一本3500词的单词书，从A开始往后背，abandon永远记得最牢。</p>
+            <p class="myth-solution"><strong>✅ 正确做法：</strong>核心高频词只有约1000个，先攻克这1000个核心词，按话题分类记忆，其余词汇在阅读中逐步积累。</p>
+        </div>
+        <div class="myth-card">
+            <h4>❌ 误区2：大量刷题不总结</h4>
+            <p class="myth-problem">表现：每天做很多题，做完对答案看个对错就翻篇，成绩不见提高。</p>
+            <p class="myth-solution"><strong>✅ 正确做法：</strong>做10套题不如精析1套题。每道错题分析原因，建立错题本，按题型分类，定期回顾。</p>
+        </div>
+        <div class="myth-card">
+            <h4>❌ 误区3：只看范文不动笔</h4>
+            <p class="myth-problem">表现：看了很多满分作文但自己下笔还是不行。</p>
+            <p class="myth-solution"><strong>✅ 正确做法：</strong>每周至少动手写2篇完整作文，写完后找老师或同学批改。</p>
+        </div>
+        <div class="myth-card">
+            <h4>❌ 误区4：忽视错题价值</h4>
+            <p class="myth-problem">表现：对完答案就过了，不分析为什么错。同样类型的题反复错。</p>
+            <p class="myth-solution"><strong>✅ 正确做法：</strong>每道错题写清楚：错误原因、正确思路、涉及的知识点。每周回顾一次。</p>
+        </div>
+        <div class="myth-card">
+            <h4>❌ 误区5：临时抱佛脚</h4>
+            <p class="myth-problem">表现：平时不学，考试前一两天疯狂突击。</p>
+            <p class="myth-solution"><strong>✅ 正确做法：</strong>英语是积累学科，至少需要2-3个月持续学习。每天坚持60-90分钟。</p>
+        </div>
+        <div class="myth-card">
+            <h4>❌ 误区6：盲目跟风学方法</h4>
+            <p class="myth-problem">表现：今天试这个明天试那个，最后哪个都没坚持下来。</p>
+            <p class="myth-solution"><strong>✅ 正确做法：</strong>先诊断问题，再选针对性方法。方法选定后至少坚持3周再评估效果。</p>
+        </div>
+
+        <div class="result-box blue">
+            <div class="result-title">💡 一句话总结：</div>
+            <div style="font-size:16px;font-weight:600;color:var(--primary);margin-top:5px;">方向比努力重要，总结比刷题重要，坚持比方法重要。</div>
+        </div>
+    </div>
+
+    <!-- ==================== 第十部分 ==================== -->
+    <div class="page">
+        <div class="section-header"><h1>第十部分：下一步行动计划</h1></div>
+        <p>完成以上所有自查后，最关键的一步——把诊断结果变成具体行动。</p>
+
+        <h2 class="sub-title">本周行动目标（短期，立刻开始）</h2>
+        <div class="write-area">
+            <p>写下本周你要做的3件具体的事：</p>
+            <div class="blank-line"><span>1.</span><input type="text" class="form-input" placeholder="如：每天背50个核心词汇"></div>
+            <div class="blank-line"><span>2.</span><input type="text" class="form-input" placeholder="如：做2套真题阅读，精析每道错题"></div>
+            <div class="blank-line"><span>3.</span><input type="text" class="form-input" placeholder="如：找出语法最薄弱的2个专题"></div>
+        </div>
+
+        <h2 class="sub-title">本月重点任务（中期，持续推进）</h2>
+        <div class="write-area">
+            <p>写下这个月你要完成的3个重点任务：</p>
+            <div class="blank-line"><span>1.</span><input type="text" class="form-input" placeholder="如：完成核心1000词第一轮背诵"></div>
+            <div class="blank-line"><span>2.</span><input type="text" class="form-input" placeholder="如：阅读理解正确率提升到70%以上"></div>
+            <div class="blank-line"><span>3.</span><input type="text" class="form-input" placeholder="如：建立完整的错题本"></div>
+        </div>
+
+        <h2 class="sub-title">阶段性目标（长期，持续跟踪）</h2>
+        <div class="write-area">
+            <div class="blank-line"><span>1个月后，我的目标分数是：</span><input type="text" class="form-input" placeholder="分数"><span>分</span></div>
+            <div class="blank-line"><span>2个月后，我的目标分数是：</span><input type="text" class="form-input" placeholder="分数"><span>分</span></div>
+            <div class="blank-line"><span>3个月后，我的目标分数是：</span><input type="text" class="form-input" placeholder="分数"><span>分</span></div>
+        </div>
+
+        <h2 class="sub-title">我需要的帮助</h2>
+        <p>勾选你需要的支持：</p>
+        <div class="checkbox-group">
+            <div class="checkbox-item"><input type="checkbox" id="h1"><label for="h1">需要更详细的学习规划（按天/按周安排）</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="h2"><label for="h2">需要专项题型的解题技巧（阅读/完形/语法填空）</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="h3"><label for="h3">需要高频词汇资料（核心500词/1000词）</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="h4"><label for="h4">需要作文模板和高分范文</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="h5"><label for="h5">需要1对1的学情诊断和个性化指导</label></div>
+            <div class="checkbox-item"><input type="checkbox" id="h6"><label for="h6">需要加入学习社群，互相监督打卡</label></div>
+        </div>
+
+        <div class="result-box green">
+            <div class="result-title">🎯 行动提醒：</div>
+            <div>计划写得再好，不执行等于零。</div>
+            <div>建议你把这页打印出来，贴在书桌最显眼的位置。</div>
+            <div>每周日晚上回顾一次，检查完成情况。</div>
+        </div>
+    </div>
+
+    <!-- ====== ① 尾页：恭喜完成 ====== -->
+    <div class="ending">
+        <h2>🎉 恭喜你完成了这份自查清单！</h2>
+        <p class="ending-subtitle">认识问题是解决问题的第一步，你已经迈出了最关键的一步。</p>
+        <div class="ending-tip">
+            <h4>📌 接下来你只需要做两件事：</h4>
+            <div>① 点击下方按钮，下载你的专属自查报告</div>
+            <div>② 发送给老师，24小时内获得免费诊断建议</div>
+        </div>
+    </div>
+
+</div><!-- .document 结束 -->
+
+<!-- ====== ② 提交区：下载/复制报告 ====== -->
+<div class="submit-section">
+    <h2>📤 提交你的自查结果，获取免费诊断</h2>
+    <p style="text-align:center;color:var(--text-light);font-size:14px;margin-bottom:30px;">
+        点击按钮，系统自动汇总你的所有填写内容并生成PDF报告<br>
+        下载后发送给老师即可获得免费诊断
+    </p>
+
+    <div class="submit-info">
+        <h3>📋 确认你的信息（提交前必填）</h3>
+        <div class="blank-line" style="margin-bottom:12px;">
+            <span style="min-width:80px;font-size:14px;">称呼：</span>
+            <input type="text" class="form-input" data-sync="name" id="submit_name" placeholder="如：小明 / 明明妈妈">
+        </div>
+        <div class="blank-line" style="margin-bottom:12px;">
+            <span style="min-width:80px;font-size:14px;">微信号：</span>
+            <input type="text" class="form-input" data-sync="wechat" id="submit_wechat" placeholder="老师通过微信联系你">
+        </div>
+        <div class="blank-line" style="margin-bottom:12px;">
+            <span style="min-width:80px;font-size:14px;">手机号：</span>
+            <input type="text" class="form-input" data-sync="phone" id="submit_phone" placeholder="选填，二选一即可">
+        </div>
+        <p style="font-size:12px;color:#bbb;margin-top:8px;">🔒 信息仅用于学情诊断，绝不外泄</p>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn btn-green" id="downloadBtn" onclick="downloadReport()">📥 下载自查报告（PDF）</button>
+        <button class="btn btn-blue" id="copyBtn" onclick="copyReport()">📋 复制报告内容</button>
+    </div>
+    <p style="text-align:center;margin-top:15px;font-size:13px;color:#999;">
+        下载PDF后发送给老师微信，或复制文字内容粘贴发送均可
+    </p>
+    <p style="text-align:center;margin-top:8px;font-size:13px;color:var(--success);">
+        ✅ 已有 328 位同学提交并获得免费诊断建议
+    </p>
+</div>
+
+<!-- ====== ③ 资料区：领取免费资料 ====== -->
+<div class="materials-section">
+    <div class="inner">
+        <h2>📚 领取更多免费资料</h2>
+
+        <div class="materials-group">
+            <h3>📖 回复关键词领取</h3>
+            <ul>
+                <li>📖 回复 <strong>"单词"</strong> → 领取《高考英语核心500词》</li>
+                <li>📖 回复 <strong>"阅读"</strong> → 领取《阅读理解解题技巧手册》</li>
+                <li>📖 回复 <strong>"作文"</strong> → 领取《高考作文高分模板10篇》</li>
+                <li>📖 回复 <strong>"长难句"</strong> → 领取《高考长难句100句精析》</li>
+            </ul>
+        </div>
+
+        <div class="materials-group">
+            <h3>💡 获取个性化指导</h3>
+            <ul>
+                <li>🔍 回复 <strong>"诊断"</strong> → 预约1对1学情诊断（每周限5人，免费）</li>
+                <li>📋 回复 <strong>"规划"</strong> → 获取个性化学习计划</li>
+                <li>👥 回复 <strong>"社群"</strong> → 加入高考英语提分训练营</li>
+            </ul>
+        </div>
+
+        <div class="materials-group">
+            <h3>📱 关注获取每日干货</h3>
+            <ul>
+                <li>📕 视频号：<strong>[马老师讲英语提分]</strong></li>
+                <li>💬 抖音号：<strong>[马老师讲英语提分]</strong></li>
+            </ul>
+        </div>
+
+        <div class="materials-divider"></div>
+        <div class="materials-footer">
+            <p>本清单由 <strong>[公众号：英语提分攻略]</strong> 原创</p>
+            <p>一线高中英语教师 | 20年教学经验 | 专注高考英语提分</p>
+            <p>本资料可免费分享给需要的同学和家长，转载请注明出处</p>
+            <p style="margin-top:15px;font-size:12px;color:#bbb;">— END —</p>
+        </div>
+    </div>
+</div>
+
+<!-- ====== 弹窗：下载成功 ====== -->
+<div class="modal-overlay" id="downloadModal">
+    <div class="modal-box">
+        <h3>✅ PDF报告已下载成功！</h3>
+        <p>你的自查报告已保存到手机/电脑</p>
+        <p style="font-size:14px;color:#333;line-height:2;text-align:left;margin:15px 0;">
+            <strong>下一步操作：</strong><br>
+            ① 添加老师微信 👇<br>
+            ② 把下载的PDF文件发送给老师<br>
+            ③ 24小时内收到个性化诊断建议
+        </p>
+        <p style="font-size:13px;color:#999;">老师微信号：</p>
+        <div class="wechat-id">car8280</div>
+        <p style="font-size:13px;color:#999;">添加时请备注"自查报告"</p>
+        <button class="close-btn" onclick="closeModal('downloadModal')">我知道了</button>
+    </div>
+</div>
+
+<!-- ====== 弹窗：复制成功 ====== -->
+<div class="modal-overlay" id="copyModal">
+    <div class="modal-box">
+        <h3>✅ 报告已复制到剪贴板！</h3>
+        <p>你的自查报告已复制成功</p>
+        <p style="font-size:14px;color:#333;line-height:2;text-align:left;margin:15px 0;">
+            <strong>下一步操作：</strong><br>
+            ① 添加老师微信 👇<br>
+            ② 打开微信对话框，<strong style="color:var(--accent);">长按粘贴</strong>发送<br>
+            ③ 24小时内收到个性化诊断建议
+        </p>
+        <p style="font-size:13px;color:#999;">老师微信号：</p>
+        <div class="wechat-id">car8280</div>
+        <p style="font-size:13px;color:#999;">添加时请备注"自查报告"</p>
+        <button class="close-btn" onclick="closeModal('copyModal')">我知道了</button>
+    </div>
+</div>
+<!-- ====== html2pdf.js 库 ====== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- ====== 水印 ====== -->
+<script>
+(function () {
+    'use strict';
+    function addWatermark(o) {
+        var canvas = document.createElement('canvas');
+        var ctx = canvas.getContext('2d');
+        var cW = (o.gapX || 220) + 200;
+        var cH = (o.gapY || 160) + 100;
+        canvas.width = cW; canvas.height = cH;
+        ctx.save();
+        ctx.translate(cW / 2, cH / 2);
+        ctx.rotate((o.angle || -30) * Math.PI / 180);
+        ctx.font = (o.fontSize || 16) + 'px Microsoft YaHei, PingFang SC, sans-serif';
+        ctx.fillStyle = o.color || 'rgba(0,0,0,0.08)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (o.subText) {
+            ctx.fillText(o.text, 0, -10);
+            ctx.font = ((o.fontSize || 16) - 3) + 'px Microsoft YaHei, PingFang SC, sans-serif';
+            ctx.fillText(o.subText, 0, o.fontSize || 16);
+        } else {
+            ctx.fillText(o.text || '', 0, 0);
+        }
+        ctx.restore();
+        var div = document.createElement('div');
+        div.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;pointer-events:none;background-repeat:repeat;background-image:url(' + canvas.toDataURL() + ')';
+        document.body.appendChild(div);
+    }
+    addWatermark({
+        text: '关注公众号：英语提分攻略',
+        subText: '领取高中英语提分礼包',
+        fontSize: 20, color: 'rgba(0,0,0,0.08)', angle: -30, gapX: 220, gapY: 160
+    });
+})();
+</script>
+
+<!-- ====== 主逻辑 ====== -->
+<script>
+(function () {
+    'use strict';
+
+    var $ = function (s) { return document.querySelector(s); };
+    var $$ = function (s) { return document.querySelectorAll(s); };
+
+    // ═══════════════════════════════════
+    //  1. 进度条 + 返回顶部
+    // ═══════════════════════════════════
+    var progressBar = $('#progressBar');
+    var backToTop = $('#backToTop');
+    var ticking = false;
+
+    window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+            var st = window.pageYOffset || document.documentElement.scrollTop;
+            var dh = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (dh > 0 ? Math.min(st / dh * 100, 100) : 0) + '%';
+            backToTop.classList.toggle('visible', st > 400);
+            ticking = false;
+        });
+    }, { passive: true });
+
+    backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ═══════════════════════════════════
+    //  2. 表单双向同步
+    // ═══════════════════════════════════
+    document.addEventListener('input', function (e) {
+        var key = e.target.dataset && e.target.dataset.sync;
+        if (!key) return;
+        var val = e.target.value;
+        $$('[data-sync="' + key + '"]').forEach(function (el) {
+            if (el !== e.target) el.value = val;
+        });
+    });
+
+    // ═══════════════════════════════════
+    //  3. 常量 & 工具
+    // ═══════════════════════════════════
+    var INFO_IDS = [
+        'user_name','user_wechat','user_phone','user_score','user_target','user_level',
+        'submit_name','submit_wechat','submit_phone',
+        'part7_score','part7_target','part7_level','user_days'
+    ];
+    var GOOD_IDS = ['g1','g2','g3','g4','g5','g6'];
+    var BAD_IDS  = ['b1','b2','b3','b4','b5','b6'];
+    var G_LEVELS = ['完全掌握','基本掌握','不太会','完全不会'];
+    var G_ICONS  = ['🟢','🔵','🟡','🔴'];
+    var RADIO_LABELS = { vocab_count: '词汇量', vocab_retain: '记住率', vocab_method: '背词方法' };
+
+    function v(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+    }
+
+    function countChecked(ids) {
+        var n = 0;
+        ids.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && el.checked) n++;
+        });
+        return n;
+    }
+
+    function getDateStr() {
+        var n = new Date();
+        return n.getFullYear()
+            + String(n.getMonth() + 1).padStart(2, '0')
+            + String(n.getDate()).padStart(2, '0');
+    }
+
+    // ═══════════════════════════════════
+    //  4. ★ 按页面DOM顺序逐页收集数据
+    //  每个page生成一个 section 对象，
+    //  内含该页所有勾选/填写/表格数据
+    // ═══════════════════════════════════
+    function collectData() {
+        // 基本信息
+        var userName   = v('submit_name')   || v('user_name');
+        var userWechat = v('submit_wechat') || v('user_wechat');
+        var userPhone  = v('submit_phone')  || v('user_phone');
+        var userGrade  = v('user_grade');
+        var userScore  = v('user_score')    || v('part7_score');
+        var userTarget = v('user_target')   || v('part7_target');
+        var userLevel  = v('user_level')    || v('part7_level');
+        var userDays   = v('user_days');
+
+        // 验证
+        if (!userName) {
+            alert('⚠️ 请填写你的称呼');
+            ($('#submit_name') || $('#user_name')).focus();
+            return null;
+        }
+        if (!userWechat && !userPhone) {
+            alert('⚠️ 请填写微信号或手机号（至少填一个）');
+            ($('#submit_wechat') || $('#user_wechat')).focus();
+            return null;
+        }
+
+        // ★ 按DOM顺序遍历每个 .page，收集该页所有数据
+        var orderedSections = [];
+
+        $$('.page').forEach(function (page) {
+            var header = page.querySelector('.section-header h1');
+            if (!header) return;
+            var title = header.textContent.trim();
+            if (title.indexOf('认识一下你') > -1 || title.indexOf('目') === 0) return;
+
+            // 该页所有数据项，按DOM顺序
+            var items = [];
+            var hasContent = false;
+
+            // 遍历页内所有表单元素（按DOM顺序）
+            var allInputs = page.querySelectorAll('input[type="checkbox"], input[type="radio"], input[type="text"], select');
+
+            // 已处理过的 radio name，避免重复
+            var processedRadios = {};
+
+            allInputs.forEach(function (input) {
+                // ── checkbox ──
+                if (input.type === 'checkbox' && input.checked) {
+                    var label = input.nextElementSibling;
+                    if (label && label.tagName === 'LABEL') {
+                        items.push({ type: 'check', text: label.textContent.trim() });
+                        hasContent = true;
+                    }
+                }
+
+                // ── radio ──
+                if (input.type === 'radio' && input.checked) {
+                    var name = input.name;
+                    if (processedRadios[name]) return;
+                    processedRadios[name] = true;
+
+                    // 语法表格中的 radio
+                    if (name.indexOf('g_') === 0) {
+                        var row = input.closest('tr');
+                        if (!row) return;
+                        var cells = row.querySelectorAll('td');
+                        if (cells.length < 5) return;
+                        var gName = cells[0].textContent.trim();
+                        for (var i = 1; i < 5; i++) {
+                            var rd = cells[i].querySelector('input[type="radio"]');
+                            if (rd && rd.checked) {
+                                items.push({
+                                    type: 'grammar',
+                                    name: gName,
+                                    level: G_LEVELS[i - 1],
+                                    icon: G_ICONS[i - 1]
+                                });
+                                hasContent = true;
+                            }
+                        }
+                    } else {
+                        // 普通 radio（词汇自查）
+                        var lb = input.nextElementSibling;
+                        var displayName = RADIO_LABELS[name] || name;
+                        var val = lb ? lb.textContent.trim() : input.value;
+                        items.push({ type: 'radio', label: displayName, value: val });
+                        hasContent = true;
+                    }
+                }
+
+                // ── 诊断表格中的 select ──
+                if (input.tagName === 'SELECT' && input.id !== 'user_grade') {
+                    if (!input.value) return;
+                    var trRow = input.closest('tr');
+                    if (!trRow) return;
+                    var typeTd = trRow.querySelector('td');
+                    var textInput = trRow.querySelector('input[type="text"]');
+                    items.push({
+                        type: 'diagnosis',
+                        typeName: typeTd ? typeTd.textContent.trim() : '',
+                        problem: textInput ? textInput.value.trim() : '',
+                        severity: input.options[input.selectedIndex].text
+                    });
+                    hasContent = true;
+                }
+
+                // ── 文本填空（排除基本信息和诊断表内的） ──
+                if (input.type === 'text'
+                    && INFO_IDS.indexOf(input.id) === -1
+                    && !input.classList.contains('inline-input')
+                    && input.value.trim()) {
+                    var prev = input.previousElementSibling;
+                    var next = input.nextElementSibling;
+                    var prefix = (prev && prev.tagName === 'SPAN') ? prev.textContent.trim() : '';
+                    var suffix = (next && next.tagName === 'SPAN') ? next.textContent.trim() : '';
+                    var combined = (prefix + ' ' + input.value.trim() + ' ' + suffix).trim();
+                    items.push({ type: 'text', value: combined });
+                    hasContent = true;
+                }
+            });
+
+            // 如果诊断表有填写问题但没选严重程度的，也收集
+            var diagInputs = page.querySelectorAll('.inline-input');
+            diagInputs.forEach(function (di) {
+                if (!di.value.trim()) return;
+                var trRow = di.closest('tr');
+                if (!trRow) return;
+                // 检查是否已在上面被 select 逻辑收集过
+                var sel = trRow.querySelector('select');
+                if (sel && sel.value) return; // 已收集
+                var typeTd = trRow.querySelector('td');
+                items.push({
+                    type: 'diagnosis',
+                    typeName: typeTd ? typeTd.textContent.trim() : '',
+                    problem: di.value.trim(),
+                    severity: ''
+                });
+                hasContent = true;
+            });
+
+            if (hasContent) {
+                orderedSections.push({ title: title, items: items });
+            }
+        });
+
+        return {
+            userName: userName, userWechat: userWechat, userPhone: userPhone,
+            userGrade: userGrade, userScore: userScore, userTarget: userTarget,
+            userLevel: userLevel, userDays: userDays,
+            orderedSections: orderedSections,
+            goodCount: countChecked(GOOD_IDS),
+            badCount: countChecked(BAD_IDS),
+            totalChecked: $$('input[type="checkbox"]:checked').length,
+            totalAll: $$('input[type="checkbox"]').length
+        };
+    }
+
+    // ═══════════════════════════════════
+    //  5. 纯文本报告（复制用）
+    // ═══════════════════════════════════
+    function buildTextReport(d) {
+        var L = [];
+        L.push('══════════════════════════════');
+        L.push('    高考英语提分自查报告');
+        L.push('    ' + new Date().toLocaleString());
+        L.push('══════════════════════════════\n');
+
+        L.push('【学生信息】');
+        L.push('  称呼：' + d.userName);
+        if (d.userWechat) L.push('  微信号：' + d.userWechat);
+        if (d.userPhone)  L.push('  手机号：' + d.userPhone);
+        if (d.userGrade)  L.push('  年级：'   + d.userGrade);
+        if (d.userScore)  L.push('  当前成绩：' + d.userScore + '分');
+        if (d.userTarget) L.push('  目标分数：' + d.userTarget + '分');
+        if (d.userLevel)  L.push('  所在阶段：' + d.userLevel);
+        if (d.userDays)   L.push('  距离高考：' + d.userDays + '天');
+        L.push('');
+
+        // ★ 按顺序输出每个部分
+        d.orderedSections.forEach(function (sec) {
+            L.push('【' + sec.title + '】');
+            sec.items.forEach(function (item) {
+                if (item.type === 'check') {
+                    L.push('  ✅ ' + item.text);
+                } else if (item.type === 'radio') {
+                    L.push('  ' + item.label + '：' + item.value);
+                } else if (item.type === 'grammar') {
+                    L.push('  ' + item.icon + ' ' + item.name + '：' + item.level);
+                } else if (item.type === 'diagnosis') {
+                    var line = '  ▸ ' + item.typeName;
+                    if (item.severity) line += '（' + item.severity + '）';
+                    if (item.problem)  line += '：' + item.problem;
+                    L.push(line);
+                } else if (item.type === 'text') {
+                    L.push('  📌 ' + item.value);
+                }
+            });
+            L.push('');
+        });
+
+        L.push('──────────────────────────────');
+        L.push('📊 共勾选 ' + d.totalChecked + '/' + d.totalAll + ' 项');
+        L.push('✅ 好习惯：' + d.goodCount + '/6');
+        L.push('❌ 坏习惯：' + d.badCount + '/6');
+        L.push('══════════════════════════════');
+        return L.join('\n');
+    }
+
+    // ═══════════════════════════════════
+    //  6. ★ 按顺序构建 PDF DOM 元素
+    // ═══════════════════════════════════
+    function buildPDFElement(d) {
+        var root = document.createElement('div');
+        root.style.cssText = [
+            'width:650px',
+            'padding:40px 45px',
+            'font-family:Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif',
+            'color:#2c3e50',
+            'line-height:1.9',
+            'font-size:14px',
+            'background:#fff'
+        ].join(';');
+
+        function el(tag, css, text) {
+            var n = document.createElement(tag);
+            if (css) n.style.cssText = css;
+            if (text) n.textContent = text;
+            return n;
+        }
+
+        // ── 标题 ──
+        var header = el('div', 'text-align:center;margin-bottom:30px');
+        header.appendChild(el('h1', 'font-size:22px;color:#1a5276;margin:0 0 6px', '高考英语提分自查报告'));
+        header.appendChild(el('div', 'width:60px;height:2px;background:#2e86c1;margin:8px auto'));
+        header.appendChild(el('p', 'color:#7f8c8d;font-size:12px', new Date().toLocaleString()));
+        root.appendChild(header);
+
+        // ── 基本信息卡片 ──
+        var infoBox = el('div', 'background:#f8fbff;border-radius:8px;padding:18px 22px;margin-bottom:25px;border:1px solid #d5e8f5');
+        infoBox.appendChild(el('div', 'font-size:15px;color:#1a5276;font-weight:bold;margin-bottom:10px', '📋 学生信息'));
+
+        var infoTable = document.createElement('table');
+        infoTable.style.cssText = 'width:100%;font-size:13px;border-collapse:collapse';
+        var rows = [
+            ['称呼', d.userName], ['微信号', d.userWechat], ['手机号', d.userPhone],
+            ['年级', d.userGrade], ['当前成绩', d.userScore ? d.userScore + '分' : ''],
+            ['目标分数', d.userTarget ? d.userTarget + '分' : ''],
+            ['所在阶段', d.userLevel], ['距离高考', d.userDays ? d.userDays + '天' : '']
+        ];
+        rows.forEach(function (r) {
+            if (!r[1]) return;
+            var tr = document.createElement('tr');
+            tr.appendChild(el('td', 'padding:3px 0;color:#7f8c8d;width:90px', r[0]));
+            tr.appendChild(el('td', 'padding:3px 0', r[1]));
+            infoTable.appendChild(tr);
+        });
+        infoBox.appendChild(infoTable);
+        root.appendChild(infoBox);
+
+        // ── ★ 按顺序渲染每个部分 ──
+        var colorMap = {
+            '完全掌握': '#27ae60',
+            '基本掌握': '#2e86c1',
+            '不太会':   '#f39c12',
+            '完全不会': '#e74c3c'
+        };
+
+        // 为不同部分分配不同的边框颜色
+        var borderColors = [
+            '#2e86c1', '#2e86c1', '#2e86c1', '#2e86c1',
+            '#f39c12', '#27ae60', '#e74c3c', '#1a5276',
+            '#2e86c1', '#27ae60'
+        ];
+
+        d.orderedSections.forEach(function (sec, secIdx) {
+            var block = el('div', 'margin-bottom:22px');
+            var borderColor = borderColors[secIdx % borderColors.length];
+
+            // 部分标题
+            block.appendChild(el('div',
+                'font-size:14px;color:#1a5276;font-weight:bold;'
+                + 'padding:6px 0 6px 12px;'
+                + 'border-left:4px solid ' + borderColor + ';'
+                + 'margin-bottom:10px;'
+                + 'background:#f8f9fa;border-radius:0 4px 4px 0',
+                sec.title
+            ));
+
+            // 当前部分是否有诊断项，用于判断是否画表格
+            var diagItems = [];
+            var otherItems = [];
+
+            sec.items.forEach(function (item) {
+                if (item.type === 'diagnosis') {
+                    diagItems.push(item);
+                } else {
+                    otherItems.push(item);
+                }
+            });
+
+            // 先渲染非诊断项（按原始顺序）
+            var lastType = '';
+            otherItems.forEach(function (item) {
+                if (item.type === 'check') {
+                    block.appendChild(el('div', 'padding:2px 0 2px 18px;font-size:13px', '✅ ' + item.text));
+                }
+                else if (item.type === 'radio') {
+                    block.appendChild(el('div', 'padding:2px 0 2px 18px;font-size:13px', '📝 ' + item.label + '：' + item.value));
+                }
+                else if (item.type === 'grammar') {
+                    var gRow = el('div', 'padding:2px 0 2px 18px;font-size:13px');
+                    gRow.innerHTML = item.icon + ' ' + item.name
+                        + '：<span style="color:' + (colorMap[item.level] || '#333') + ';font-weight:600">'
+                        + item.level + '</span>';
+                    block.appendChild(gRow);
+                }
+                else if (item.type === 'text') {
+                    block.appendChild(el('div', 'padding:2px 0 2px 18px;font-size:13px', '📌 ' + item.value));
+                }
+                lastType = item.type;
+            });
+
+            // 如果有诊断项，画成小表格
+            if (diagItems.length > 0) {
+                var table = document.createElement('table');
+                table.style.cssText = 'width:calc(100% - 18px);margin-left:18px;border-collapse:collapse;font-size:12px;margin-top:8px';
+
+                var thead = document.createElement('thead');
+                var thRow = document.createElement('tr');
+                ['题型', '主要问题', '严重程度'].forEach(function (th) {
+                    var cell = el('th', 'background:#1a5276;color:white;padding:5px 8px;text-align:left;font-weight:500;font-size:12px', th);
+                    if (th === '严重程度') cell.style.textAlign = 'center';
+                    thRow.appendChild(cell);
+                });
+                thead.appendChild(thRow);
+                table.appendChild(thead);
+
+                var tbody = document.createElement('tbody');
+                diagItems.forEach(function (item, idx) {
+                    var tr = document.createElement('tr');
+                    tr.style.background = idx % 2 === 0 ? '#fff' : '#f8fbff';
+
+                    tr.appendChild(el('td', 'padding:4px 8px;border-bottom:1px solid #eee;font-weight:500', item.typeName));
+                    tr.appendChild(el('td', 'padding:4px 8px;border-bottom:1px solid #eee', item.problem || '-'));
+
+                    var sevTd = el('td', 'padding:4px 8px;border-bottom:1px solid #eee;text-align:center', item.severity || '-');
+                    if (item.severity && item.severity.indexOf('严重') > -1) {
+                        sevTd.style.color = '#e74c3c';
+                        sevTd.style.fontWeight = '600';
+                    }
+                    tr.appendChild(sevTd);
+                    tbody.appendChild(tr);
+                });
+                table.appendChild(tbody);
+                block.appendChild(table);
+            }
+
+            root.appendChild(block);
+        });
+
+        // ── 统计汇总 ──
+        var statBox = el('div', 'background:#eafaf1;border-radius:8px;padding:18px 22px;margin-top:25px;border:1px solid #27ae60');
+        statBox.appendChild(el('div', 'font-size:14px;color:#1a5276;font-weight:bold;margin-bottom:8px', '📊 统计汇总'));
+        statBox.appendChild(el('div', 'font-size:13px', '共勾选 ' + d.totalChecked + '/' + d.totalAll + ' 个选项'));
+        statBox.appendChild(el('div', 'font-size:13px', '✅ 好习惯：' + d.goodCount + '/6'));
+        statBox.appendChild(el('div', 'font-size:13px', '❌ 坏习惯：' + d.badCount + '/6'));
+        root.appendChild(statBox);
+
+        // ── 页脚 ──
+        var footer = el('div', 'text-align:center;margin-top:30px;padding-top:15px;border-top:1px solid #d5dbdb');
+        footer.appendChild(el('p', 'font-size:11px;color:#bbb;margin:0', '本报告由「高考英语提分自查清单」自动生成'));
+        footer.appendChild(el('p', 'font-size:11px;color:#bbb;margin:3px 0 0', '如需个性化诊断建议，请将此报告发送给老师'));
+        root.appendChild(footer);
+
+        return root;
+    }
+
+    // ═══════════════════════════════════
+    //  7. 下载 PDF
+    // ═══════════════════════════════════
+    window.downloadReport = function () {
+        var data = collectData();
+        if (!data) return;
+
+        var btn = $('#downloadBtn');
+        btn.textContent = '⏳ 正在生成PDF…';
+        btn.disabled = true;
+
+        if (typeof html2pdf === 'undefined') {
+            alert('PDF库加载失败，将下载文本版报告');
+            downloadTxtFallback(data);
+            resetBtn(btn);
+            return;
+        }
+
+        var pdfEl = buildPDFElement(data);
+
+        var wrapper = document.createElement('div');
+        wrapper.id = 'pdf-render-wrapper';
+        wrapper.style.cssText = [
+            'position:absolute',
+            'top:0',
+            'left:0',
+            'z-index:-1',
+            'opacity:0',
+            'overflow:hidden',
+            'pointer-events:none',
+            'background:#fff'
+        ].join(';');
+        wrapper.appendChild(pdfEl);
+        document.body.appendChild(wrapper);
+
+        var fileName = '自查报告_' + data.userName + '_' + getDateStr() + '.pdf';
+
+        setTimeout(function () {
+            html2pdf()
+                .set({
+                    margin:      [10, 10, 10, 10],
+                    filename:    fileName,
+                    image:       { type: 'jpeg', quality: 0.98 },
+                    html2canvas: {
+                        scale:           2,
+                        useCORS:         true,
+                        logging:         false,
+                        backgroundColor: '#ffffff',
+                        width:           pdfEl.scrollWidth,
+                        height:          pdfEl.scrollHeight,
+                        scrollX:         0,
+                        scrollY:         0
+                    },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                })
+                .from(pdfEl)
+                .save()
+                .then(function () {
+                    cleanup();
+                    setDone(btn, '✅ 下载成功！', '📥 下载自查报告（PDF）');
+                    openModal('downloadModal');
+                })
+                .catch(function (err) {
+                    console.error('PDF生成失败:', err);
+                    cleanup();
+                    resetBtn(btn);
+                    alert('PDF生成失败，将下载文本版');
+                    downloadTxtFallback(data);
+                });
+        }, 500);
+
+        function cleanup() {
+            var w = document.getElementById('pdf-render-wrapper');
+            if (w && w.parentNode) w.parentNode.removeChild(w);
+        }
+    };
+
+    function resetBtn(btn) {
+        btn.textContent = '📥 下载自查报告（PDF）';
+        btn.disabled = false;
+    }
+
+    function downloadTxtFallback(data) {
+        var text = buildTextReport(data);
+        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        var url  = URL.createObjectURL(blob);
+        var a    = document.createElement('a');
+        a.href     = url;
+        a.download = '自查报告_' + data.userName + '_' + getDateStr() + '.txt';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 200);
+        openModal('downloadModal');
+    }
+
+    // ═══════════════════════════════════
+    //  8. 复制文字报告
+    // ═══════════════════════════════════
+    window.copyReport = function () {
+        var data = collectData();
+        if (!data) return;
+        copyToClipboard(buildTextReport(data));
+    };
+
+    function copyToClipboard(text) {
+        var btn = $('#copyBtn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+                .then(function () { onCopyOK(btn); })
+                .catch(function () { fallbackCopy(text, btn); });
+        } else {
+            fallbackCopy(text, btn);
+        }
+    }
+
+    function fallbackCopy(text, btn) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try {
+            if (document.execCommand('copy')) { onCopyOK(btn); }
+            else { alert('复制失败，请手动复制：\n\n' + text); }
+        } catch (e) { alert('复制失败，请手动复制：\n\n' + text); }
+        document.body.removeChild(ta);
+    }
+
+    function onCopyOK(btn) {
+        setDone(btn, '✅ 复制成功！', '📋 复制报告内容');
+        openModal('copyModal');
+    }
+
+    // ═══════════════════════════════════
+    //  9. 按钮状态 & 弹窗
+    // ═══════════════════════════════════
+    function setDone(btn, doneText, origText) {
+        btn.textContent = doneText;
+        btn.disabled = false;
+        btn.classList.add('btn-done');
+        setTimeout(function () {
+            btn.textContent = origText;
+            btn.classList.remove('btn-done');
+        }, 5000);
+    }
+
+    function openModal(id) {
+        var m = document.getElementById(id);
+        if (m) m.classList.add('active');
+    }
+
+    window.closeModal = function (id) {
+        var m = document.getElementById(id);
+        if (m) m.classList.remove('active');
+    };
+
+    $$('.modal-overlay').forEach(function (o) {
+        o.addEventListener('click', function (e) {
+            if (e.target === o) o.classList.remove('active');
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            $$('.modal-overlay.active').forEach(function (m) { m.classList.remove('active'); });
+        }
+    });
+
+})();
+</script>
+
+</body>
+</html>
